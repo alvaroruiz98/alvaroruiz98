@@ -63,6 +63,10 @@ presents the owner as:
   topic `no-profile`). Third-party stats cards rejected: with no public repos
   they would look empty, and they depend on external hosts.
 
+- v1.3.0: GitHub Flow from now on (no direct pushes to `main`). `main` is
+  protected by a ruleset: PR required, `checks` must pass, squash merge only,
+  no force push or deletion. The projects bot opens PRs instead of pushing.
+
 ## Ideas for later
 - Once there are public repos: per-language breakdown or a "latest release"
   line rendered by the same Action.
