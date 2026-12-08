@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-08
+
+### Added
+
+- Projects bot pull requests auto-merge (squash) once `checks` pass.
+
+### Changed
+
+- Repository settings: auto-merge enabled and Actions must be pinned to full
+  commit SHAs. Plan updated with the current state.
+
 ## [1.4.0] - 2026-12-08
 
 ### Added
@@ -78,7 +89,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   LinkedIn contact.
 - Project setup: `.gitignore`, `CLAUDE.md` and `docs/PLAN.md`.
 
-[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.1.0...v1.2.0
