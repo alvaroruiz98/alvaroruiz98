@@ -44,3 +44,6 @@ GitHub profile `github.com/alvaroruiz98`. Public repo.
 - Preview locally before committing; check light and dark themes on GitHub
   after publishing.
 - Never `git push` without explicit approval.
+- Exception: PRs opened by the projects bot auto-merge when `checks` pass.
+- Repo settings in place: auto-merge on, branches deleted on merge, Actions
+  must be pinned to full commit SHAs (new actions: pin `@<sha> # vX.Y.Z`).

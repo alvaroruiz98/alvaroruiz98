@@ -23,12 +23,18 @@ presents the owner as:
   (Keep a Changelog). First published README = `v1.0.0`.
 - No push without explicit approval.
 
-## Current state (2026-12-08)
-- Repo cloned; `README.md` is GitHub's default template (commented ideas).
-- Added `.gitignore` (workspace template), `CLAUDE.md` and this plan.
-- Nothing committed or pushed yet.
+## Current state (2026-12-08, v1.5.0)
+- Profile live: animated terminal header, `0x01`–`0x06` sections, animated
+  timeline and projects radar. GitHub profile name, bio and location set.
+- GitHub Flow in place: `main` protected (PR + `checks` + squash only),
+  branches auto-deleted on merge, Actions pinned to SHAs (enforced).
+- Projects bot: daily, opens a PR when the public repo list changes, runs
+  CI on it and auto-merges when `checks` passes (owner-approved exception to
+  the "merge needs my OK" rule, only for this bot).
+- First real test of the bot happens with the first public repo: check
+  that the PR gets `checks` and auto-merges.
 
-## Proposed README structure (pending approval)
+## Original README structure (v1.0.0, historical)
 1. **Header** — name and one-line headline
    (e.g. "Cybersecurity · Threat Hunting · Malware Analysis · DFIR").
 2. **About** — 2–4 sentences: focus areas, current role or background,
@@ -77,7 +83,7 @@ presents the owner as:
 - CTF profiles (HTB, THM, CTFtime): add once the owner starts. Low priority.
 - New certifications: add as they are obtained.
 
-## Open questions for the owner (original list, mostly answered above)
+## Open questions for the owner (historical, answered above)
 - Name to display (full name, short name or handle only)?
 - Headline / current role (student, analyst, SOC, IR, researcher, other)?
 - Education and certifications to show (and in-progress ones)?
