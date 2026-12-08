@@ -1,0 +1,72 @@
+# Per-repo .gitignore template (copy to each new project as .gitignore).
+# Duplicates the global ignore so collaborators are protected too.
+
+# --- Claude Code (local config, rules, memory) ---
+.claude/
+CLAUDE.local.md
+
+# --- Secrets & credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.ovpn
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.kdbx
+.netrc
+.npmrc
+.pypirc
+credentials*.json
+service-account*.json
+secrets/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# --- OS / editors ---
+.DS_Store
+._*
+*.swp
+*~
+.vscode/
+.idea/
+
+# --- Forensics & malware artifacts (never commit) ---
+samples/
+evidence/
+*.pcap
+*.pcapng
+*.vmem
+*.vmsn
+*.mem
+*.lime
+*.raw
+*.dd
+*.E01
+*.Ex01
+*.aff4
+*.dmp
+*.vmdk
+*.vdi
+*.ova
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# --- Node ---
+node_modules/
