@@ -1,9 +1,8 @@
 # Alvaro Ruiz Cordoba
 
-```console
-analyst@ir-lab:~$ whoami
-Cybersecurity Engineer · Monitoring & Incident Response
+![Animated terminal: Alvaro Ruiz Cordoba, Cybersecurity Engineer · Monitoring & Incident Response](assets/terminal.svg)
 
+```console
 analyst@ir-lab:~$ cat motto.txt
 Automation, incident response, monitoring & hardening.
 Python, Git, (E/X/N)DR, SIEM, AV and a bit of everything else.
@@ -54,11 +53,13 @@ code:      [Python, Git, scripting]
 
 ## Projects
 
+<!-- PROJECTS:START -->
 ```console
 analyst@ir-lab:~$ ls ./projects
 ls: ./projects: currently under analysis
 First repos will be released once they pass detonation.
 ```
+<!-- PROJECTS:END -->
 
 ## Contact
 
