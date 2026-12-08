@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-08
+
+### Added
+
+- Animated career timeline (`assets/timeline.svg`) with a pulsing active role.
+
+### Changed
+
+- Whole README restyled: hex-numbered sections, GitHub alert for current
+  status, `Arsenal` phase table, certification task list and closing line.
+- Asset generator renamed to `scripts/build_assets.py` and builds both SVGs.
+
+### Fixed
+
+- Terminal header showed commands before they were typed in Safari/WebKit:
+  typing now reveals each character on its own instead of an animated clip.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
@@ -31,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   LinkedIn contact.
 - Project setup: `.gitignore`, `CLAUDE.md` and `docs/PLAN.md`.
 
-[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/alvaroruiz98/alvaroruiz98/releases/tag/v1.0.0

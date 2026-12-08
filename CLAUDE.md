@@ -10,9 +10,10 @@ GitHub profile `github.com/alvaroruiz98`. Public repo.
 
 ## Structure
 - `README.md` — the profile page. The only file GitHub renders on the profile.
-- `assets/terminal.svg` — animated header. Generated: never edit by hand.
-- `scripts/build_terminal_svg.py` — regenerates the header:
-  `python3 scripts/build_terminal_svg.py`.
+- `assets/*.svg` — animated header and career timeline. Generated: never
+  edit by hand.
+- `scripts/build_assets.py` — regenerates them: `python3 scripts/build_assets.py`.
+  SMIL only on opacity/transform/attributes; animated clip paths break in WebKit.
 - `scripts/update_projects.py` — rewrites the projects block between the
   `PROJECTS:START/END` markers from the GitHub API.
 - `.github/workflows/update-projects.yml` — runs that script daily and commits.
@@ -22,8 +23,9 @@ GitHub profile `github.com/alvaroruiz98`. Public repo.
 ## Content rules
 - English only. Cybersecurity-only profile: never describe or list
   non-security IT roles. Never name the current employer.
-- Style: cyber/terminal look. Static parts use GFM code blocks (console
-  prompts, ticket-style timeline, YAML toolbox, checklist certs).
+- Style: cyber/terminal look with variety: hex-numbered headings
+  (`0x01`), animated SVGs, a phase table, GitHub alerts, task lists and
+  console blocks. Not every section looks the same.
 - Dynamic parts are self-hosted in this repo (animated SVG in `assets/`,
   GitHub Actions). No third-party widget services (stats cards, trophies,
   visitor counters, typing-SVG hosts) unless explicitly requested.
