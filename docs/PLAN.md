@@ -58,6 +58,16 @@ presents the owner as:
 - Style: "cyber/terminal" look built only with GFM code blocks (console
   prompt, incident-ticket timeline, YAML toolbox, checklist certs); one
   shields.io badge for LinkedIn. No external widgets.
+- v1.1.0: owner asked for dynamic content. Chosen: self-hosted animated SVG
+  terminal header and a daily Action that lists public repos (opt-out with
+  topic `no-profile`). Third-party stats cards rejected: with no public repos
+  they would look empty, and they depend on external hosts.
+
+## Ideas for later
+- Once there are public repos: per-language breakdown or a "latest release"
+  line rendered by the same Action.
+- Scheduled workflows stop after 60 days without repo activity: re-enable
+  from the Actions tab if that happens.
 
 ## Pending
 - CTF profiles (HTB, THM, CTFtime): add once the owner starts. Low priority.
