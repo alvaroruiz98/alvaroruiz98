@@ -34,13 +34,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet -- README.md; then
+          if git diff --quiet -- README.md assets/projects.svg && [ -z "$(git status --porcelain -- assets/projects.svg)" ]; then
             echo "Projects list unchanged"
             exit 0
           fi
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
             git fetch --quiet origin "$BRANCH"
-            if git diff --quiet FETCH_HEAD -- README.md; then
+            if git diff --quiet FETCH_HEAD -- README.md assets/projects.svg; then
               echo "Open pull request is already up to date"
               exit 0
             fi
@@ -48,10 +48,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
-          git commit -am "$TITLE"
+          git add README.md assets/projects.svg
+          git commit -m "$TITLE"
           git push --force origin "$BRANCH"
           if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head "$BRANCH" --title "$TITLE" \
-              --body "Automated update of the projects section from the account's public repositories."
+            if ! gh pr create --base main --head "$BRANCH" --title "$TITLE" \
+              --body "Automated update of the projects section from the account's public repositories."; then
+              echo "::error::Could not open the pull request. Open it manually: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+              exit 1
+            fi
           fi
           gh workflow run ci.yml --ref "$BRANCH"

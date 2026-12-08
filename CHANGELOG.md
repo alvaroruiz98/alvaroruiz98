@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-08
+
+### Added
+
+- Animated projects radar (`assets/projects.svg`): rotating sweep, one blip
+  per released repo and a status panel (under analysis / monitoring).
+- `ruff format --check` in CI.
+
+### Changed
+
+- Projects section shows the radar and, once repos exist, a linked table
+  without volatile fields, so bot pull requests only appear when the list
+  changes.
+- The projects workflow fails with a manual compare link if it cannot open
+  the pull request.
+
 ## [1.3.0] - 2026-12-08
 
 ### Added
@@ -62,7 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   LinkedIn contact.
 - Project setup: `.gitignore`, `CLAUDE.md` and `docs/PLAN.md`.
 
-[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.0.0...v1.1.0

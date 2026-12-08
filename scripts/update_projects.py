@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Rewrite the projects block of the profile README from the GitHub API.
+"""Rebuild the projects section of the profile README from the GitHub API.
 
-Lists the owner's public, non-fork, non-archived repositories (excluding the
-profile repo itself and any repo tagged with the `no-profile` topic) between
-the PROJECTS:START / PROJECTS:END markers.
+Selects the owner's public, non-fork, non-archived repositories (excluding the
+profile repo itself and any repo tagged with the `no-profile` topic), then:
+- renders the radar image `assets/projects.svg`;
+- rewrites the block between the PROJECTS:START / PROJECTS:END markers with
+  the image and, when there are repos, a linked table.
+
+Only slow-changing fields are rendered (no stars, no push dates), so the
+workflow opens a pull request only when the list itself changes.
 
 Usage:
     GITHUB_OWNER=alvaroruiz98 [GITHUB_TOKEN=...] python3 scripts/update_projects.py README.md
@@ -18,20 +23,17 @@ import sys
 import urllib.request
 from pathlib import Path
 
+import build_assets
+
 START = "<!-- PROJECTS:START -->"
 END = "<!-- PROJECTS:END -->"
 HIDE_TOPIC = "no-profile"
-PROMPT = "analyst@ir-lab:~$"
-
-EMPTY_BLOCK = f"""```console
-{PROMPT} ls ./projects
-ls: ./projects: currently under analysis
-First repos will be released once they pass detonation.
-```"""
+SVG_PATH = build_assets.ASSETS / "projects.svg"
+IMAGE = "![Projects radar: status of released security tools](assets/projects.svg)"
 
 
 def fetch_repos(owner: str, token: str | None) -> list[dict]:
-    url = f"https://api.github.com/users/{owner}/repos?type=owner&sort=pushed&per_page=100"
+    url = f"https://api.github.com/users/{owner}/repos?type=owner&sort=created&direction=desc&per_page=100"
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-readme-updater"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -58,21 +60,12 @@ def cell(value: str | None) -> str:
 
 def render(repos: list[dict]) -> str:
     if not repos:
-        return EMPTY_BLOCK
-    count = len(repos)
-    lines = [
-        "```console",
-        f"{PROMPT} ls ./projects | wc -l",
-        f"{count}",
-        "```",
-        "",
-        "| Project | Description | Stack | ★ |",
-        "| --- | --- | --- | --- |",
-    ]
+        return IMAGE
+    lines = [IMAGE, "", "| Project | What it does | Stack |", "| --- | --- | --- |"]
     for repo in repos:
         lines.append(
-            f"| [{cell(repo['name'])}]({repo['html_url']}) | {cell(repo.get('description'))} "
-            f"| {cell(repo.get('language'))} | {repo.get('stargazers_count', 0)} |"
+            f"| [`{cell(repo['name'])}`]({repo['html_url']}) | {cell(repo.get('description'))} "
+            f"| {cell(repo.get('language'))} |"
         )
     return "\n".join(lines)
 
@@ -84,21 +77,26 @@ def update(readme: str, block: str) -> str:
     return pattern.sub(lambda _: f"{START}\n{block}\n{END}", readme)
 
 
+def write_if_changed(path: Path, content: str) -> bool:
+    if path.exists() and path.read_text(encoding="utf-8") == content:
+        return False
+    path.write_text(content, encoding="utf-8")
+    return True
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: update_projects.py README.md")
     owner = os.environ.get("GITHUB_OWNER")
     if not owner:
         raise SystemExit("GITHUB_OWNER is not set")
-    path = Path(sys.argv[1])
+    readme_path = Path(sys.argv[1])
     repos = select(fetch_repos(owner, os.environ.get("GITHUB_TOKEN")), owner)
-    original = path.read_text(encoding="utf-8")
-    updated = update(original, render(repos))
-    if updated != original:
-        path.write_text(updated, encoding="utf-8")
-        print(f"Projects block updated ({len(repos)} repos)")
-    else:
-        print("Projects block unchanged")
+
+    readme = update(readme_path.read_text(encoding="utf-8"), render(repos))
+    changed = write_if_changed(readme_path, readme)
+    changed |= write_if_changed(SVG_PATH, build_assets.build_projects(repos))
+    print(f"Projects section {'updated' if changed else 'unchanged'} ({len(repos)} repos)")
 
 
 if __name__ == "__main__":

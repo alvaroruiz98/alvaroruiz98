@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="212" viewBox="0 0 660 212" role="img" aria-labelledby="t d">
+<title id="t">Projects radar</title>
+<desc id="d">Projects radar. Status: under analysis; released: 0 repositories; pipeline: security tools · automation · DFIR; eta: once they pass detonation.</desc>
+<defs><pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity="0.025"/></pattern></defs>
+<rect x="0.5" y="0.5" width="659" height="211" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M0.5 36 V10.5 a10 10 0 0 1 10 -10 H649.5 a10 10 0 0 1 10 10 V36 Z" fill="#161b22"/>
+<line x1="0.5" y1="36" x2="659.5" y2="36" stroke="#30363d"/>
+<circle cx="22" cy="18.0" r="6" fill="#ff5f56"/>
+<circle cx="42" cy="18.0" r="6" fill="#ffbd2e"/>
+<circle cx="62" cy="18.0" r="6" fill="#27c93f"/>
+<text x="330.0" y="22.5" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="middle">detonation-chamber — ~/projects</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<circle cx="96" cy="124.0" r="64" fill="#3fb950" fill-opacity="0.04" stroke="#3fb950" stroke-opacity="0.45"/>
+<circle cx="96" cy="124.0" r="21.3" fill="none" stroke="#3fb950" stroke-opacity="0.2"/>
+<circle cx="96" cy="124.0" r="42.7" fill="none" stroke="#3fb950" stroke-opacity="0.2"/>
+<line x1="32" y1="124.0" x2="160" y2="124.0" stroke="#3fb950" stroke-opacity="0.2"/>
+<line x1="96" y1="60.0" x2="96" y2="188.0" stroke="#3fb950" stroke-opacity="0.2"/>
+<g><path d="M96 124.0 L160 124.0 A64 64 0 0 0 145.0 82.9 Z" fill="#3fb950" fill-opacity="0.18"/><line x1="96" y1="124.0" x2="160" y2="124.0" stroke="#3fb950" stroke-opacity="0.9" stroke-width="2"/><animateTransform attributeName="transform" type="rotate" from="0 96 124.0" to="360 96 124.0" dur="4.00s" repeatCount="indefinite"/></g>
+<circle cx="96" cy="124.0" r="3" fill="#3fb950"/>
+<circle cx="113.4" cy="132.1" r="3.5" fill="#d29922" opacity="0.15"><animate attributeName="opacity" values="1;0.15" dur="4.00s" begin="0.28s" repeatCount="indefinite"/></circle>
+<circle cx="56.9" cy="136.3" r="3.5" fill="#d29922" opacity="0.15"><animate attributeName="opacity" values="1;0.15" dur="4.00s" begin="1.81s" repeatCount="indefinite"/></circle>
+<circle cx="109.8" cy="100.2" r="3.5" fill="#d29922" opacity="0.15"><animate attributeName="opacity" values="1;0.15" dur="4.00s" begin="3.33s" repeatCount="indefinite"/></circle>
+<text x="200" y="89.0" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="1.5">STATUS</text>
+<circle cx="301" cy="85.0" r="5" fill="#d29922"><animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/></circle><text x="314" y="90.0" fill="#d29922" font-size="14" font-weight="700" letter-spacing="1">UNDER ANALYSIS</text>
+<text x="200" y="115.0" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="1.5">RELEASED</text>
+<text x="296" y="115.0" fill="#e6edf3" font-size="13">0 repositories</text>
+<text x="200" y="141.0" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="1.5">PIPELINE</text>
+<text x="296" y="141.0" fill="#e6edf3" font-size="13">security tools · automation · DFIR</text>
+<text x="200" y="167.0" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="1.5">ETA</text>
+<text x="296" y="167.0" fill="#e6edf3" font-size="13">once they pass detonation</text>
+</g>
+<rect x="1" y="37" width="658" height="174" rx="9" fill="url(#scan)" pointer-events="none"/>
+</svg>

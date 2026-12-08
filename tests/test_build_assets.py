@@ -33,7 +33,8 @@ class AssetTests(unittest.TestCase):
         single_chars = {
             node.firstChild.data
             for node in dom.getElementsByTagName("text")
-            if node.firstChild is not None and node.firstChild.nodeType == node.TEXT_NODE
+            if node.firstChild is not None
+            and node.firstChild.nodeType == node.TEXT_NODE
             and len(node.firstChild.data) == 1
         }
         for step in ba.TERMINAL_SCRIPT:

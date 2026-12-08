@@ -12,6 +12,8 @@ Usage:
 
 from __future__ import annotations
 
+import math
+from collections import Counter
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -220,7 +222,7 @@ def chip(cy: float, active: bool) -> str:
         box = f'<rect x="{x}" y="{cy - h / 2}" width="{w}" height="{h}" rx="10" fill="none" stroke="{BORDER}"/>'
         color = MUTED
     return (
-        f"{box}<text x=\"{x + w / 2}\" y=\"{cy + 4}\" fill=\"{color}\" font-size=\"11\" font-weight=\"700\" "
+        f'{box}<text x="{x + w / 2}" y="{cy + 4}" fill="{color}" font-size="11" font-weight="700" '
         f'letter-spacing="1" text-anchor="middle">{label}</text>'
     )
 
@@ -284,6 +286,101 @@ def build_timeline() -> str:
     height = footer_cy + 26
     roles = "; ".join(f"{o} to {c}: {r}, {t}" for o, c, r, t, _ in TIMELINE)
     return window(height, "career.log — tail -f", "Career timeline", f"Career timeline. {roles}.", body)
+
+
+# --- Projects radar ---------------------------------------------------------
+# Built from GitHub data by scripts/update_projects.py, not by main() below.
+RADAR_R = 64
+RADAR_CX = PAD_X + RADAR_R + 8
+SWEEP_DUR = 4.0
+PANEL_X = 200
+LABEL_W = 96
+MAX_BLIPS = 8
+
+
+def blips(count: int, cy: float) -> list[tuple[float, float, float]]:
+    """Deterministic (angle, x, y) positions spread with the golden angle."""
+    points = []
+    for i in range(count):
+        angle = (25 + i * 137.508) % 360
+        dist = RADAR_R * (0.3 + 0.55 * ((i * 0.618) % 1))
+        rad = math.radians(angle)
+        points.append((angle, RADAR_CX + dist * math.cos(rad), cy + dist * math.sin(rad)))
+    return points
+
+
+def build_projects(repos: list[dict]) -> str:
+    height = TITLE_H + 2 * RADAR_R + 48
+    cx, cy, r = RADAR_CX, TITLE_H + (height - TITLE_H) / 2, RADAR_R
+
+    if repos:
+        status_text, color = "MONITORING", GREEN
+        languages = Counter(repo["language"] for repo in repos if repo.get("language"))
+        newest = max(repos, key=lambda repo: repo.get("created_at") or "")["name"]
+        count = len(repos)
+        rows = [
+            ("RELEASED", f"{count} {'repository' if count == 1 else 'repositories'}"),
+            ("STACK", " · ".join(name for name, _ in languages.most_common(3)) or "—"),
+            ("NEWEST", newest[:32]),
+        ]
+        points = blips(min(count, MAX_BLIPS), cy)
+    else:
+        status_text, color = "UNDER ANALYSIS", YELLOW
+        rows = [
+            ("RELEASED", "0 repositories"),
+            ("PIPELINE", "security tools · automation · DFIR"),
+            ("ETA", "once they pass detonation"),
+        ]
+        points = blips(3, cy)
+
+    # Radar: rings, crosshair, rotating sweep and blips lit as the sweep passes.
+    end_x = cx + r * math.cos(math.radians(-40))
+    end_y = cy + r * math.sin(math.radians(-40))
+    body = [
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{GREEN}" fill-opacity="0.04" stroke="{GREEN}" stroke-opacity="0.45"/>',
+        *(
+            f'<circle cx="{cx}" cy="{cy}" r="{r * k / 3:.1f}" fill="none" stroke="{GREEN}" stroke-opacity="0.2"/>'
+            for k in (1, 2)
+        ),
+        f'<line x1="{cx - r}" y1="{cy}" x2="{cx + r}" y2="{cy}" stroke="{GREEN}" stroke-opacity="0.2"/>',
+        f'<line x1="{cx}" y1="{cy - r}" x2="{cx}" y2="{cy + r}" stroke="{GREEN}" stroke-opacity="0.2"/>',
+        f"<g>"
+        f'<path d="M{cx} {cy} L{cx + r} {cy} A{r} {r} 0 0 0 {end_x:.1f} {end_y:.1f} Z" fill="{GREEN}" fill-opacity="0.18"/>'
+        f'<line x1="{cx}" y1="{cy}" x2="{cx + r}" y2="{cy}" stroke="{GREEN}" stroke-opacity="0.9" stroke-width="2"/>'
+        f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" '
+        f'dur="{fmt(SWEEP_DUR)}" repeatCount="indefinite"/></g>',
+        f'<circle cx="{cx}" cy="{cy}" r="3" fill="{GREEN}"/>',
+    ]
+    for angle, x, y in points:
+        body.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{color}" opacity="0.15">'
+            f'<animate attributeName="opacity" values="1;0.15" dur="{fmt(SWEEP_DUR)}" '
+            f'begin="{fmt(angle / 360 * SWEEP_DUR)}" repeatCount="indefinite"/></circle>'
+        )
+
+    # Status panel.
+    top = cy - 39
+    label = f'fill="{MUTED}" font-size="11" font-weight="700" letter-spacing="1.5"'
+    body.append(f'<text x="{PANEL_X}" y="{top + 4}" {label}>STATUS</text>')
+    body.append(
+        f'<circle cx="{PANEL_X + LABEL_W + 5}" cy="{top}" r="5" fill="{color}">'
+        f'<animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+        f'<text x="{PANEL_X + LABEL_W + 18}" y="{top + 5}" fill="{color}" font-size="14" font-weight="700" '
+        f'letter-spacing="1">{status_text}</text>'
+    )
+    for i, (name, value) in enumerate(rows, start=1):
+        y = top + i * 26 + 4
+        body.append(f'<text x="{PANEL_X}" y="{y}" {label}>{name}</text>')
+        body.append(f'<text x="{PANEL_X + LABEL_W}" y="{y}" fill="{TEXT}" font-size="13">{escape(value)}</text>')
+
+    summary = "; ".join(f"{name.lower()}: {value}" for name, value in rows)
+    return window(
+        height,
+        "detonation-chamber — ~/projects",
+        "Projects radar",
+        f"Projects radar. Status: {status_text.lower()}; {summary}.",
+        body,
+    )
 
 
 def main() -> None:

@@ -44,11 +44,7 @@ what this GitHub is for.
 ## `0x05` Projects
 
 <!-- PROJECTS:START -->
-```console
-analyst@ir-lab:~$ ls ./projects
-ls: ./projects: currently under analysis
-First repos will be released once they pass detonation.
-```
+![Projects radar: status of released security tools](assets/projects.svg)
 <!-- PROJECTS:END -->
 
 ## `0x06` Contact

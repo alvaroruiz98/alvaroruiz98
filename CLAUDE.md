@@ -14,8 +14,9 @@ GitHub profile `github.com/alvaroruiz98`. Public repo.
   edit by hand.
 - `scripts/build_assets.py` — regenerates them: `python3 scripts/build_assets.py`.
   SMIL only on opacity/transform/attributes; animated clip paths break in WebKit.
-- `scripts/update_projects.py` — rewrites the projects block between the
-  `PROJECTS:START/END` markers from the GitHub API.
+- `scripts/update_projects.py` — from the GitHub API, rewrites the block
+  between the `PROJECTS:START/END` markers (radar image + linked table) and
+  `assets/projects.svg` (radar). No volatile fields (stars, push dates).
 - `.github/workflows/update-projects.yml` — runs that script daily and opens
   a PR from `docs/update-projects-list`, then dispatches CI on it.
 - `.github/workflows/ci.yml` — `checks` job: `ruff check .` and
