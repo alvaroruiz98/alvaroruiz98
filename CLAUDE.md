@@ -16,7 +16,11 @@ GitHub profile `github.com/alvaroruiz98`. Public repo.
   SMIL only on opacity/transform/attributes; animated clip paths break in WebKit.
 - `scripts/update_projects.py` — rewrites the projects block between the
   `PROJECTS:START/END` markers from the GitHub API.
-- `.github/workflows/update-projects.yml` — runs that script daily and commits.
+- `.github/workflows/update-projects.yml` — runs that script daily and opens
+  a PR from `docs/update-projects-list`, then dispatches CI on it.
+- `.github/workflows/ci.yml` — `checks` job: `ruff check .` and
+  `python3 -m unittest discover -s tests`. Required to merge into `main`.
+- `tests/` — stdlib `unittest`; also fails if `assets/` is stale.
 - `docs/PLAN.md` — decisions, scope and pending items. Read it first.
 - `CHANGELOG.md` — Keep a Changelog format.
 

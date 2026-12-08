@@ -7,10 +7,16 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  actions: write # To dispatch CI on the bot branch (GITHUB_TOKEN pushes do not trigger it).
 
 concurrency:
   group: update-projects
   cancel-in-progress: true
+
+env:
+  BRANCH: docs/update-projects-list
+  TITLE: "docs(readme): update projects list"
 
 jobs:
   update:
@@ -24,13 +30,28 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_projects.py README.md
 
-      - name: Commit changes
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet; then
-            echo "No changes"
+          if git diff --quiet -- README.md; then
+            echo "Projects list unchanged"
             exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --quiet origin "$BRANCH"
+            if git diff --quiet FETCH_HEAD -- README.md; then
+              echo "Open pull request is already up to date"
+              exit 0
+            fi
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "docs(readme): update projects list"
-          git push
+          git switch -C "$BRANCH"
+          git commit -am "$TITLE"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" \
+              --body "Automated update of the projects section from the account's public repositories."
+          fi
+          gh workflow run ci.yml --ref "$BRANCH"

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-08
+
+### Added
+
+- CI workflow (`checks`): ruff lint and unit tests on every branch push,
+  pull request and manual dispatch.
+- Unit tests for the projects updater and the SVG generator, including a
+  regression test for the WebKit typing bug and a stale-assets check.
+
+### Changed
+
+- The projects workflow opens a pull request instead of committing to
+  `main`, and dispatches CI on it so the required check can pass.
+
 ## [1.2.0] - 2026-12-08
 
 ### Added
@@ -48,7 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   LinkedIn contact.
 - Project setup: `.gitignore`, `CLAUDE.md` and `docs/PLAN.md`.
 
-[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/alvaroruiz98/alvaroruiz98/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/alvaroruiz98/alvaroruiz98/releases/tag/v1.0.0
